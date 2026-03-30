@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SheFlow – Smart Women Productivity & Life Assistant</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     ANIMATED BACKGROUND ORBS
+═══════════════════════════════════════════ -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     AUTH SCREEN
+═══════════════════════════════════════════ -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-left">
+    <div class="auth-brand">
+      <div class="auth-logo">🌸</div>
+      <h1>SheFlow</h1>
+      <p>Your smart life assistant — tasks, health, goals & more, all in one glowing space.</p>
+    </div>
+    <div class="auth-features">
+      <div class="af-item"><i class="fas fa-check-circle"></i><span>Smart Task Manager</span></div>
+      <div class="af-item"><i class="fas fa-robot"></i><span>AI Chatbot Assistant</span></div>
+      <div class="af-item"><i class="fas fa-heart"></i><span>Health & Wellness Tracker</span></div>
+      <div class="af-item"><i class="fas fa-chart-line"></i><span>Productivity Analytics</span></div>
+    </div>
+    <div class="auth-orb-ring"></div>
+  </div>
+
+  <div class="auth-right">
+    <!-- LOGIN FORM -->
+    <div class="auth-card" id="loginCard">
+      <div class="auth-card-header">
+        <h2>Welcome Back <span>✨</span></h2>
+        <p>Sign in to your SheFlow account</p>
+      </div>
+      <div class="auth-form">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="loginEmail" placeholder="Email address" class="auth-input"/>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Password" class="auth-input"/>
+          <button class="pw-toggle" data-target="loginPassword"><i class="fas fa-eye"></i></button>
+        </div>
+        <div id="loginError" class="auth-error"></div>
+        <button class="btn-auth" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn-auth-outline" id="showSignup">Create an account</button>
+      </div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="auth-card hidden" id="signupCard">
+      <div class="auth-card-header">
+        <h2>Join SheFlow <span>🌸</span></h2>
+        <p>Create your free account today</p>
+      </div>
+      <div class="auth-form">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="signupName" placeholder="Your name" class="auth-input"/>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" id="signupEmail" placeholder="Email address" class="auth-input"/>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" class="auth-input"/>
+          <button class="pw-toggle" data-target="signupPassword"><i class="fas fa-eye"></i></button>
+        </div>
+        <div id="signupError" class="auth-error"></div>
+        <button class="btn-auth" id="signupBtn"><i class="fas fa-user-plus"></i> Create Account</button>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn-auth-outline" id="showLogin">Already have an account?</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════ -->
+<div id="appScreen" class="app-screen hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">🌸 <span>SheFlow</span></div>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">S</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">User</div>
+        <div class="user-status"><span class="status-dot"></span> Active</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-page="dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a class="nav-item" data-page="tasks"><i class="fas fa-check-circle"></i><span>Tasks</span></a>
+      <a class="nav-item" data-page="events"><i class="fas fa-calendar-star"></i><span>Events</span></a>
+      <a class="nav-item" data-page="planner"><i class="fas fa-calendar-alt"></i><span>Planner</span></a>
+      <a class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a>
+      <a class="nav-item" data-page="mood"><i class="fas fa-face-smile"></i><span>Mood</span></a>
+      <a class="nav-item" data-page="goals"><i class="fas fa-bullseye"></i><span>Goals</span></a>
+      <a class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a>
+      <a class="nav-item" data-page="safety"><i class="fas fa-shield-halved"></i><span>Safety</span></a>
+      <a class="nav-item" data-page="analytics"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a>
+    </nav>
+    <button class="btn-logout" id="logoutBtn"><i class="fas fa-right-from-bracket"></i> Logout</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content" id="mainContent">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+        <div class="greeting-wrap">
+          <span id="greetingText" class="greeting-text"></span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="score-pill"><i class="fas fa-bolt"></i><span id="topbarScore">0</span>% Productive</div>
+        <button class="theme-btn" id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+        <div class="topbar-avatar" id="topbarAvatar">S</div>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+    <div class="pages-wrap">
+
+      <!-- ── DASHBOARD ── -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-hdr"><h1>Dashboard</h1><p id="todayDate"></p></div>
+        <div class="dash-grid">
+
+          <div class="card welcome-card glow-card">
+            <div class="wc-text">
+              <h2 id="welcomeMsg">Good Morning!</h2>
+              <p id="welcomeSub">Here's your daily overview ✨</p>
+            </div>
+            <div class="wc-icon">🌸</div>
+          </div>
+
+          <div class="card stat-card glow-purple">
+            <div class="sc-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="sc-info"><span class="sc-val" id="dTasksDone">0</span><span class="sc-lbl">Tasks Done</span></div>
+          </div>
+          <div class="card stat-card glow-blue">
+            <div class="sc-icon"><i class="fas fa-droplet"></i></div>
+            <div class="sc-info"><span class="sc-val" id="dWater">0</span><span class="sc-lbl">Water Glasses</span></div>
+          </div>
+          <div class="card stat-card glow-pink">
+            <div class="sc-icon"><i class="fas fa-star"></i></div>
+            <div class="sc-info"><span class="sc-val" id="dScore">0</span><span class="sc-lbl">Score %</span></div>
+          </div>
+          <div class="card stat-card glow-green">
+            <div class="sc-icon"><i class="fas fa-moon"></i></div>
+            <div class="sc-info"><span class="sc-val" id="dSleep">0h</span><span class="sc-lbl">Sleep</span></div>
+          </div>
+
+          <div class="card ring-card">
+            <h3><i class="fas fa-gauge-high"></i> Productivity</h3>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120" class="ring-svg">
+                <defs>
+                  <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#a855f7"/>
+                    <stop offset="100%" stop-color="#f472b6"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="60" cy="60" r="50"/>
+                <circle class="ring-prog" id="scoreRing" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+              </svg>
+              <div class="ring-num"><span id="scoreRingVal">0</span>%</div>
+            </div>
+          </div>
+
+          <div class="card tasks-dash-card">
+            <h3><i class="fas fa-list-check"></i> Today's Tasks</h3>
+            <ul id="dashTasksList" class="dash-task-list"></ul>
+            <button class="btn-link" data-page="tasks">View all →</button>
+          </div>
+
+          <div class="card events-dash-card">
+            <h3><i class="fas fa-calendar-star"></i> Upcoming Events</h3>
+            <ul id="dashEventsList" class="dash-event-list"></ul>
+            <button class="btn-link" data-page="events">View all →</button>
+          </div>
+
+          <div class="card mood-dash-card">
+            <h3><i class="fas fa-face-smile"></i> Today's Mood</h3>
+            <div id="dashMood" class="dash-mood-display"><span class="nd">Not logged</span></div>
+          </div>
+
+          <div class="card water-dash-card">
+            <h3><i class="fas fa-droplet"></i> Water Intake</h3>
+            <div class="water-bar-wrap"><div class="water-bar-fill" id="dWaterFill" style="width:0%"></div></div>
+            <p class="water-lbl"><span id="dWaterNum">0</span> / 8 glasses</p>
+            <button class="btn-glow small" id="dashAddWater"><i class="fas fa-plus"></i> Add Glass</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── TASKS ── -->
+      <section class="page" id="page-tasks">
+        <div class="page-hdr"><h1>Task Manager</h1><p>Stay on top of everything</p></div>
+        <div class="card form-card">
+          <div class="task-form">
+            <input type="text" id="taskInput" placeholder="What needs to be done?" class="glow-input"/>
+            <select id="taskPriority" class="glow-input glow-select">
+              <option value="high">🔴 High</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="low">🟢 Low</option>
+            </select>
+            <input type="datetime-local" id="taskDeadline" class="glow-input"/>
+            <button class="btn-glow" id="addTaskBtn"><i class="fas fa-plus"></i> Add Task</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="pending">Pending</button>
+          <button class="filter-chip" data-filter="completed">Completed</button>
+          <button class="filter-chip" data-filter="high">High Priority</button>
+        </div>
+        <div id="tasksList" class="items-list"></div>
+      </section>
+
+      <!-- ── EVENTS ── -->
+      <section class="page" id="page-events">
+        <div class="page-hdr"><h1>Events & Schedule</h1><p>Never miss an important moment</p></div>
+        <div class="card form-card">
+          <div class="event-form">
+            <input type="text" id="eventTitle" placeholder="Event title..." class="glow-input"/>
+            <input type="date" id="eventDate" class="glow-input"/>
+            <input type="time" id="eventTime" class="glow-input"/>
+            <button class="btn-glow" id="addEventBtn"><i class="fas fa-plus"></i> Add Event</button>
+          </div>
+        </div>
+        <div id="eventsList" class="items-list"></div>
+      </section>
+
+      <!-- ── PLANNER ── -->
+      <section class="page" id="page-planner">
+        <div class="page-hdr"><h1>Daily Planner</h1><p>Hour-by-hour schedule</p></div>
+        <div class="card form-card">
+          <div class="planner-form">
+            <input type="time" id="plannerTime" class="glow-input"/>
+            <input type="text" id="plannerActivity" placeholder="Activity..." class="glow-input"/>
+            <button class="btn-glow" id="addPlannerBtn"><i class="fas fa-plus"></i> Add</button>
+          </div>
+        </div>
+        <div id="plannerTimeline" class="planner-timeline"></div>
+      </section>
+
+      <!-- ── HEALTH ── -->
+      <section class="page" id="page-health">
+        <div class="page-hdr"><h1>Health Tracker</h1><p>Your wellness dashboard</p></div>
+        <div class="health-grid">
+          <div class="card health-card">
+            <h3><i class="fas fa-droplet" style="color:#60a5fa"></i> Water Intake</h3>
+            <div class="glass-row" id="waterGlasses"></div>
+            <div class="glow-bar-wrap"><div class="glow-bar water-bar" id="waterBarFill" style="width:0%"></div></div>
+            <p class="bar-lbl"><span id="waterCount">0</span> / 8 glasses</p>
+            <div class="hc-btns">
+              <button class="btn-glow small" id="addWaterBtn"><i class="fas fa-plus"></i> Add</button>
+              <button class="btn-outline small" id="resetWaterBtn"><i class="fas fa-rotate-left"></i> Reset</button>
+            </div>
+          </div>
+          <div class="card health-card">
+            <h3><i class="fas fa-moon" style="color:#a855f7"></i> Sleep Tracker</h3>
+            <div class="sleep-row">
+              <input type="number" id="sleepHours" min="0" max="24" step="0.5" placeholder="Hours slept" class="glow-input"/>
+              <button class="btn-glow small" id="saveSleepBtn">Save</button>
+            </div>
+            <div class="glow-bar-wrap"><div class="glow-bar sleep-bar" id="sleepBarFill" style="width:0%"></div></div>
+            <p class="bar-lbl">Goal: 8h | Logged: <span id="sleepLogged">0</span>h</p>
+          </div>
+          <div class="card health-card period-card">
+            <h3><i class="fas fa-calendar-heart" style="color:#f472b6"></i> Period Tracker</h3>
+            <label class="field-lbl">Last period start</label>
+            <input type="date" id="periodDate" class="glow-input"/>
+            <label class="field-lbl">Cycle length (days)</label>
+            <input type="number" id="cycleLength" value="28" min="21" max="35" class="glow-input"/>
+            <button class="btn-glow small" id="savePeriodBtn">Calculate</button>
+            <div id="periodResult" class="period-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MOOD ── -->
+      <section class="page" id="page-mood">
+        <div class="page-hdr"><h1>Mood Tracker</h1><p>How are you feeling today?</p></div>
+        <div class="card mood-card">
+          <h3>Select your mood</h3>
+          <div class="mood-grid">
+            <button class="mood-btn" data-mood="happy" data-emoji="😊">😊<span>Happy</span></button>
+            <button class="mood-btn" data-mood="calm" data-emoji="😌">😌<span>Calm</span></button>
+            <button class="mood-btn" data-mood="excited" data-emoji="🤩">🤩<span>Excited</span></button>
+            <button class="mood-btn" data-mood="tired" data-emoji="😴">😴<span>Tired</span></button>
+            <button class="mood-btn" data-mood="stressed" data-emoji="😰">😰<span>Stressed</span></button>
+            <button class="mood-btn" data-mood="sad" data-emoji="😢">😢<span>Sad</span></button>
+            <button class="mood-btn" data-mood="angry" data-emoji="😠">😠<span>Angry</span></button>
+            <button class="mood-btn" data-mood="grateful" data-emoji="🥰">🥰<span>Grateful</span></button>
+          </div>
+          <div id="moodSavedMsg" class="mood-saved"></div>
+        </div>
+        <div class="card"><h3><i class="fas fa-chart-line"></i> Weekly Mood Trend</h3><canvas id="moodChart" height="110"></canvas></div>
+      </section>
+
+      <!-- ── GOALS ── -->
+      <section class="page" id="page-goals">
+        <div class="page-hdr"><h1>Goal Setting</h1><p>Dream big, track progress</p></div>
+        <div class="card form-card">
+          <div class="goal-form">
+            <input type="text" id="goalInput" placeholder="Your goal..." class="glow-input"/>
+            <input type="number" id="goalPct" min="0" max="100" value="0" placeholder="%" class="glow-input" style="max-width:100px"/>
+            <button class="btn-glow" id="addGoalBtn"><i class="fas fa-plus"></i> Add Goal</button>
+          </div>
+        </div>
+        <div id="goalsList" class="items-list"></div>
+      </section>
+
+      <!-- ── REMINDERS ── -->
+      <section class="page" id="page-reminders">
+        <div class="page-hdr"><h1>Smart Reminders</h1><p>Never miss a thing</p></div>
+        <div class="card form-card">
+          <div class="reminder-form">
+            <input type="text" id="reminderText" placeholder="Reminder message..." class="glow-input"/>
+            <input type="time" id="reminderTime" class="glow-input"/>
+            <button class="btn-glow" id="addReminderBtn"><i class="fas fa-plus"></i> Add</button>
+          </div>
+        </div>
+        <div class="quick-row">
+          <button class="btn-outline small" id="qrWater"><i class="fas fa-droplet"></i> Drink Water</button>
+          <button class="btn-outline small" id="qrBreak"><i class="fas fa-mug-hot"></i> Take Break</button>
+          <button class="btn-outline small" id="qrStretch"><i class="fas fa-person-walking"></i> Stretch</button>
+          <button class="btn-outline small" id="qrMeds"><i class="fas fa-pills"></i> Take Meds</button>
+        </div>
+        <div id="remindersList" class="items-list"></div>
+      </section>
+
+      <!-- ── SAFETY ── -->
+      <section class="page" id="page-safety">
+        <div class="page-hdr"><h1>Safety Panel</h1><p>Your safety, always first</p></div>
+        <div class="safety-grid">
+          <div class="card sos-card">
+            <button class="sos-btn" id="sosBtn"><i class="fas fa-triangle-exclamation"></i><span>SOS</span></button>
+            <p>Tap to alert emergency contacts</p>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-phone"></i> Fake Call</h3>
+            <input type="text" id="fakeCallerName" placeholder="Caller name" class="glow-input"/>
+            <input type="number" id="fakeCallDelay" value="5" min="1" max="60" placeholder="Delay (sec)" class="glow-input"/>
+            <button class="btn-glow" id="fakeCallBtn"><i class="fas fa-phone-volume"></i> Schedule</button>
+          </div>
+          <div class="card">
+            <h3><i class="fas fa-address-book"></i> Emergency Contacts</h3>
+            <div class="contact-form">
+              <input type="text" id="contactName" placeholder="Name" class="glow-input"/>
+              <input type="tel" id="contactPhone" placeholder="Phone" class="glow-input"/>
+              <button class="btn-glow small" id="addContactBtn"><i class="fas fa-plus"></i> Add</button>
+            </div>
+            <ul id="contactsList" class="contacts-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ANALYTICS ── -->
+      <section class="page" id="page-analytics">
+        <div class="page-hdr"><h1>Analytics</h1><p>Your progress at a glance</p></div>
+        <div class="analytics-grid">
+          <div class="card"><h3><i class="fas fa-chart-donut"></i> Tasks Overview</h3><canvas id="tasksChart" height="200"></canvas></div>
+          <div class="card"><h3><i class="fas fa-chart-bar"></i> Weekly Productivity</h3><canvas id="prodChart" height="200"></canvas></div>
+          <div class="card"><h3><i class="fas fa-radar"></i> Health Radar</h3><canvas id="healthChart" height="200"></canvas></div>
+          <div class="card analytics-stats">
+            <h3><i class="fas fa-table-list"></i> This Week</h3>
+            <div class="astat"><span>Total Tasks</span><strong id="aTasks">0</strong></div>
+            <div class="astat"><span>Completed</span><strong id="aDone">0</strong></div>
+            <div class="astat"><span>Avg Score</span><strong id="aScore">0%</strong></div>
+            <div class="astat"><span>Active Goals</span><strong id="aGoals">0</strong></div>
+            <div class="astat"><span>Events This Week</span><strong id="aEvents">0</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SETTINGS ── -->
+      <section class="page" id="page-settings">
+        <div class="page-hdr"><h1>Settings</h1><p>Customize your experience</p></div>
+        <div class="settings-grid">
+          <div class="card settings-card">
+            <h3><i class="fas fa-user-pen"></i> Profile</h3>
+            <label class="field-lbl">Display Name</label>
+            <input type="text" id="profileName" placeholder="Your name" class="glow-input"/>
+            <button class="btn-glow" id="saveProfileBtn">Save</button>
+          </div>
+          <div class="card settings-card">
+            <h3><i class="fas fa-palette"></i> Appearance</h3>
+            <div class="setting-row"><span>Dark Mode</span>
+              <label class="toggle"><input type="checkbox" id="darkToggle" checked/><span class="tog-slider"></span></label>
+            </div>
+          </div>
+          <div class="card settings-card danger-card">
+            <h3><i class="fas fa-trash-can"></i> Data</h3>
+            <p>Permanently delete all your data.</p>
+            <button class="btn-danger" id="resetDataBtn"><i class="fas fa-triangle-exclamation"></i> Reset All Data</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- end pages-wrap -->
+  </main>
+</div><!-- end appScreen -->
+
+<!-- ═══════════════════════════════════════════
+     CHATBOT
+═══════════════════════════════════════════ -->
+<div id="chatbotWrap" class="chatbot-wrap hidden">
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <div class="chat-name">SheFlow AI</div>
+          <div class="chat-status"><span class="status-dot"></span> Online</div>
+        </div>
+      </div>
+      <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">Hi! 👋 I'm your SheFlow assistant. Ask me about your tasks, events, health, or productivity!</div>
+      </div>
+    </div>
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button class="sugg-chip" data-q="What are my tasks?">My tasks</button>
+      <button class="sugg-chip" data-q="Any events today?">Today's events</button>
+      <button class="sugg-chip" data-q="Am I productive?">My score</button>
+      <button class="sugg-chip" data-q="What should I do now?">What to do?</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask me anything..." class="chat-input"/>
+      <button class="chat-send" id="chatSend"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chatbot-fab" id="chatFab">
+    <i class="fas fa-robot" id="chatFabIcon"></i>
+    <span class="chat-badge" id="chatBadge">1</span>
+  </button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- FAKE CALL MODAL -->
+<div id="fakeCallModal" class="modal-overlay hidden">
+  <div class="modal call-modal">
+    <div class="call-anim">
+      <div class="call-ring r1"></div>
+      <div class="call-ring r2"></div>
+      <div class="call-av"><i class="fas fa-user"></i></div>
+    </div>
+    <h2 id="fakeCallerDisplay">Mom</h2>
+    <p class="call-sub">Incoming Call...</p>
+    <div class="call-btns">
+      <button class="call-btn decline" id="declineCall"><i class="fas fa-phone-slash"></i></button>
+      <button class="call-btn accept" id="acceptCall"><i class="fas fa-phone"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- SOS MODAL -->
+<div id="sosModal" class="modal-overlay hidden">
+  <div class="modal sos-modal">
+    <div class="sos-modal-icon"><i class="fas fa-triangle-exclamation"></i></div>
+    <h2>SOS Alert Sent!</h2>
+    <p>Your emergency contacts have been notified.</p>
+    <button class="btn-glow" id="closeSosModal">I'm Safe Now</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
